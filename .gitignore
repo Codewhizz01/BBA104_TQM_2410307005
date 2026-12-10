@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Runtime data (database and logs, not committed)
+data/
+*.db
+*.log
+
+# Temporary test files
+test_books.csv
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+desktop.ini
