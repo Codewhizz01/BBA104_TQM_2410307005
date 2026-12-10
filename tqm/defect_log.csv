@@ -1,0 +1,15 @@
+defect_id,date,module,category,severity,status,description
+D01,2026-12-10,Setup,Environment/Setup,Low,Fixed,Commands run outside the project folder
+D02,2026-12-10,database,Missing Code,High,Fixed,db.py was empty so init_db import failed
+D03,2026-12-10,ui,Syntax/Typo,Medium,Fixed,draw_chart called instead of draw_charts
+D04,2026-12-10,ui,Syntax/Typo,Medium,Fixed,IndentationError in draw_charts
+D05,2026-12-10,Setup,Environment/Setup,Medium,Fixed,pip install failed with no internet
+D06,2026-12-10,ui,File Handling,Medium,Fixed,app.py missing after backup copy
+D07,2026-12-10,utils,File Handling,Low,Fixed,Stray content inside __init__.py
+D08,2026-12-10,git,Version Control,Medium,Fixed,Push failed because origin remote was not set
+D09,2026-12-10,Setup,Environment/Setup,Low,Fixed,PowerShell command used in Command Prompt
+D10,2026-12-11,tests,File Handling,High,Fixed,tests/__init__.py was named _init_.py so unittest discover failed; renamed to __init__.py
+D11,2026-12-11,ui,Input Error,Medium,Fixed,Member ID entered as ISBN gave Member not found; enter the valid member ID
+D12,2026-12-11,ui,Usability,Low,Fixed,Import CSV button hidden below window; maximise window to reach it
+D13,2026-12-11,database,Data Integrity,Medium,Fixed,Book 10002 stayed issued with Available 0; returned using Issue ID
+D14,2026-12-11,utils,Data Validation,Low,Closed,CSV row with 4-character ISBN rejected with message; working as designed

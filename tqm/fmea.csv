@@ -1,0 +1,7 @@
+failure_mode,effect,cause,severity,occurrence,detection,rpn,mitigation
+Issue/return updates wrong copy count,Available count does not match reality,Non-atomic update,8,4,5,160,Single transaction for issue and return; check counts after each action
+Duplicate ISBN added,Same book listed twice,Manual entry error,6,5,3,90,Unique ISBN constraint; check before add
+Invalid CSV row accepted,Bad data in catalogue,Malformed CSV,6,4,4,96,Validate ISBN length and required fields per row; report rejects
+Slow search on large catalogue,Librarian waits for results,No index or full scan,5,5,4,100,Index title author and ISBN; measure with timing
+Issue to unknown member,Book issued without a valid member,Member ID typed wrongly,7,3,2,42,Check Member ID exists before issue; show Member not found
+Crash on Refresh or report load,App stops during report,Unhandled exception,8,2,4,64,Catch exceptions; show friendly alert
