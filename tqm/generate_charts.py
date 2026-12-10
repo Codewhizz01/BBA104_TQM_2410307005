@@ -3,6 +3,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE.parent / "docs" / "tqm"
@@ -23,6 +24,7 @@ def pareto():
     ax2.set_ylim(0, 105)
     ax2.set_ylabel("Cumulative %")
     ax.set_title("Pareto Chart - Defects by Category (80/20)")
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     fig.tight_layout()
     fig.savefig(OUT / "pareto.png", dpi=150)
     plt.close(fig)
@@ -52,10 +54,26 @@ def fmea():
 
 def fishbone():
     causes = {
-        "People": ["Setup knowledge gaps", "Rushed coding", "Limited testing time"],
-        "Process": ["No code review", "Late bug logging", "Manual data entry"],
-        "Software Code": ["Missing validation", "Typos / indentation", "Unindexed queries"],
-        "Infrastructure": ["No internet for installs", "Low RAM laptop", "Wrong working folder"],
+       "People": [
+    "Member ID entered wrongly",
+    "Import CSV button missed",
+    "Unclear error messages",
+],
+"Process": [
+    "Issue/return not checked each time",
+    "No per-row feedback during CSV import",
+    "No validation before add",
+],
+"Software Code": [
+    "File named _init_.py",
+    "Non-atomic copy count update",
+    "Unhandled exception on report load",
+],
+"Infrastructure": [
+    "Commands run in wrong folder/shell",
+    "Git remote not set",
+    "Pip install failed offline",
+],
     }
     spots = [(2.5, 5.3, 1), (6.5, 5.3, 1), (2.5, 0.7, -1), (6.5, 0.7, -1)]
     fig, ax = plt.subplots(figsize=(12, 6))
