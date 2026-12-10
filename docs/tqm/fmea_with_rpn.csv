@@ -1,7 +1,7 @@
-Failure Mode,Effect,Severity,Occurrence,Detection,RPN,Mitigation
-Issue/return updates wrong copy count,Available count does not match reality,8,4,5,160,Use a single transaction for issue and return; check counts after each action
-Duplicate ISBN added,Same book listed twice,6,5,3,90,Unique ISBN constraint; check before add
-Invalid CSV row accepted,Bad data in catalogue,6,4,4,96,Validate ISBN length and required fields per row; report rejects
-Slow search on large catalogue,Librarian waits for results,5,5,4,100,Index title, author, ISBN columns; measure with timing
-Issue to unknown member,Book issued without a valid member,7,3,2,42,Check Member ID exists before issue; show Member not found
-Crash or lock on Refresh,App stops during report load,8,2,4,64,Catch exceptions; show friendly alert; keep DB connection short
+failure_mode,effect,cause,severity,occurrence,detection,rpn,mitigation,RPN
+Issue/return updates wrong copy count,Available count does not match reality,Non-atomic update,8,4,5,160,Single transaction for issue and return; check counts after each action,160
+Slow search on large catalogue,Librarian waits for results,No index or full scan,5,5,4,100,Index title author and ISBN; measure with timing,100
+Invalid CSV row accepted,Bad data in catalogue,Malformed CSV,6,4,4,96,Validate ISBN length and required fields per row; report rejects,96
+Duplicate ISBN added,Same book listed twice,Manual entry error,6,5,3,90,Unique ISBN constraint; check before add,90
+Crash on Refresh or report load,App stops during report,Unhandled exception,8,2,4,64,Catch exceptions; show friendly alert,64
+Issue to unknown member,Book issued without a valid member,Member ID typed wrongly,7,3,2,42,Check Member ID exists before issue; show Member not found,42
