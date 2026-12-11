@@ -688,6 +688,64 @@ The PDCA cycle for search and issue reliability is documented in `docs/PDCA_log.
 
 ---
 
+## Stakeholder List
+
+| Stakeholder | Role in the system | Interest in the system |
+|---|---|---|
+| Librarian | Primary user; runs the desktop app daily | Fast search, correct copy counts, easy CSV import, clear error messages |
+| Library members | Borrow and return books through the librarian | Finding a book quickly and having the correct availability shown |
+| Library management | Oversees library operations and reports | Accurate totals, category summaries, overdue and most-issued reports |
+| Developer (student) | Builds, tests, and documents the system | Maintainable code, passing tests, measurable quality improvements |
+| Course instructor | Assesses the project against the TQM rubric | Evidence of SRS, FMEA, SIPOC, Pareto, fishbone, PDCA, and testing |
+
+## Voice of Customer
+
+The voice of customer records what users need, stated in their own terms, and what each need means for the design.
+
+| What the customer says | What it means | How the system responds |
+|---|---|---|
+| "Searching takes too long on a big catalogue." | Search must be fast on about 10,000 titles | Indexed search on title, author, and ISBN; timing shown on screen (2.9 ms) |
+| "Duplicate or wrong books appear after importing a file." | Imports must not add bad or repeated data | Each CSV row is validated; duplicates and invalid rows are rejected |
+| "I don't know why my import failed." | The librarian needs the reason for each rejected row | Import summary shows accepted and rejected counts with row numbers and reasons |
+| "The available count was wrong after a return." | Copy counts must always match issued records | Issue and return checks run before saving; copies go down on issue and up on return |
+| "The system stops or gives an unclear error." | Errors must be handled and explained | Friendly message boxes such as "Member not found"; errors are logged to a file |
+
+> **Note:** the quotes above describe the need in the customer's voice. They are not recorded interviews. If your instructor expects real feedback, ask two or three librarians or classmates what they would want, and replace the quotes with their actual words.
+
+## Poka-Yoke and Process Controls
+
+Poka-yoke means designing the system so that errors are prevented or caught at the point where they happen. Process controls are the checks and measurements that keep each process within its expected limits.
+
+### Poka-Yoke Devices
+
+| Device | Error it prevents | How it works in the system | Type |
+|---|---|---|---|
+| ISBN length check | Books added with an incomplete or mistyped ISBN | Accepts only 10 or 13 digits; anything else is rejected | Prevention |
+| Phone number check | Members saved with an invalid phone number | Requires exactly 10 digits | Prevention |
+| Email format check | Members saved with an unusable email address | Requires a standard email pattern | Prevention |
+| Copy count check | Zero or negative copies entered | Copies must be a positive whole number | Prevention |
+| Member existence check | Books issued to an unknown or mistyped member | Looks up the Member ID before issuing; shows "Member not found" if missing | Prevention |
+| Availability check | Issuing a book when no copy is free | Checks available copies before issuing; stops the issue if none are left | Prevention |
+| Duplicate ISBN check | The same book added twice | Checks the ISBN before adding; duplicates are rejected and reported | Prevention |
+| Row-by-row CSV validation | Bad rows entering the catalogue during import | Each row is checked; invalid rows are skipped and listed with a row number and reason | Detection and prevention |
+| Error logging | Errors going unnoticed | Errors are written to `data/error.log` for later review | Detection |
+
+### Process Controls
+
+| Control point | What is measured | Expected limit | Action if out of limit |
+|---|---|---|---|
+| Search | Response time for a partial title search | Under 100 ms on about 10,000 titles (measured at 2.9 ms) | Review indexes and query design |
+| Category report | Response time for Category Summary | Under 100 ms (measured at 10.0 ms) | Review aggregation query |
+| CSV import | Accepted and rejected row counts | Every rejected row has a reason shown | Fix the validation rule or the source file |
+| Copy count | Available plus issued equals total copies | Must always match | Check the issue and return logic |
+| Unit tests | Validator tests passing | 5 of 5 pass | Fix the failing validator before release |
+
+### Summary
+
+The system prevents most input errors at entry, so bad data is rejected before it reaches the database. Where an error still gets through, it is detected and logged. The process controls measure speed and accuracy, so any drift from the target is visible and can be acted on.
+
+
+
 ## 17. Screenshots
 
 | # | Screen | File |
