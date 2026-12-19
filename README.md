@@ -441,10 +441,10 @@ BBA104_TQM_2410307005/
 |---|---|
 | Language | Python 3.12 |
 | Database | SQLite 3 (`sqlite3` standard library) |
-| User interface | **[VERIFY: Tkinter or CustomTkinter]** |
-| Charts (in app) | **[VERIFY: library used for dashboard charts]** |
+| User interface | **CustomTkinter** |
+| Charts (in app) | **[ library used for dashboard charts]** |
 | Charts (TQM tools) | Matplotlib |
-| Data handling | Pandas **[VERIFY if used]** |
+| Data handling | Pandas  |
 | Testing | `unittest` (standard library) |
 | Version control | Git and GitHub, via GitHub Desktop and command line |
 | Editor | Visual Studio Code |
